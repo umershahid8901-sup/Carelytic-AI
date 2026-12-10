@@ -8,6 +8,22 @@ Built as a Final Year Project (FYP), Carelytics AI combines **Google Gemini** mu
 
 ---
 
+## 📸 Screenshots
+
+| Landing page | AI report analyzer |
+|---|---|
+| ![Landing](docs/screenshots/01-landing.png) | ![Analyzer](docs/screenshots/02-analyzer.png) |
+
+| Find & book doctors | Patient dashboard |
+|---|---|
+| ![Doctors](docs/screenshots/03-doctors.png) | ![Patient dashboard](docs/screenshots/05-patient-dashboard.png) |
+
+| Doctor portal | Profile & security |
+|---|---|
+| ![Doctor dashboard](docs/screenshots/08-doctor-dashboard.png) | ![Profile](docs/screenshots/06-profile.png) |
+
+---
+
 ## ✨ Features
 
 ### 🧠 AI Report Analysis
@@ -261,4 +277,6 @@ GitHub: [@umershahid8901-sup](https://github.com/umershahid8901-sup)
 
 ## 📄 License
 
-This project is shared for educational purposes. Add a license (e.g., MIT) if you intend to allow reuse.
+Released under the **MIT License** — see [LICENSE](LICENSE).
+
+This project is also intended for educational purposes. It is not a medical device and its AI output must not be used as a substitute for professional medical advice.
