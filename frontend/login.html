@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Carelytics AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/brand-icon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script>if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark-mode');</script>
+    <div class="health-marquee">
+        <div class="marquee-content">
+            <span>💡 Tip: Drinking 8 glasses of water daily improves metabolite clearance.</span>
+            <span>💡 Tip: High-fiber diets can reduce cholesterol by up to 10%.</span>
+            <span>💡 Tip: Regular 30-minute walks lower the risk of hypertension.</span>
+            <span>💡 Tip: Carelytics AI detects 5 major clinical conditions instantly.</span>
+        </div>
+    </div>
+
+    <div class="nav-wrapper">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                Carelytics AI
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="analyze.html">Analyze</a>
+                <a href="reports.html">Reports</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="contact.html">Contact</a>
+                <a href="dr-login.html" class="btn-primary" style="padding: 0.4rem 1rem; margin: 0 0.5rem; text-decoration: none; background: #e0e7ff; color: var(--primary); border: 1px solid var(--primary);">Doctor Portal</a>
+                <a href="login.html" class="btn-primary" style="padding: 0.4rem 1rem; margin: 0; text-decoration: none;">Login</a>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌓</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container"
+        style="padding-top: 4rem; min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+        <div class="glass-card" style="max-width: 500px; width: 100%; padding: 3rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Welcome Back</h1>
+                <p style="color: var(--text-sub);">Login to access your health dashboard</p>
+            </div>
+
+            <div id="message" style="display: none; padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1rem; font-size: 0.9rem; text-align: center;"></div>
+
+            <!-- Login Form -->
+            <form id="login-form" style="display: block;">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; white-space: nowrap; margin: 0;">
+                        <input type="checkbox" id="remember-me" style="margin: 0;">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" style="font-size: 0.9rem; color: var(--primary); text-decoration: none; white-space: nowrap;">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Login</button>
+                <p style="text-align: center; margin-top: 1.5rem; color: var(--text-sub);">
+                    Don't have an account?
+                    <a href="#" id="show-signup"
+                        style="color: var(--primary); text-decoration: none; font-weight: 600;">Sign Up</a>
+                </p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" style="display: none;">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signup-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signup-email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="signup-confirm" placeholder="Confirm your password" required>
+                </div>
+                <label
+                    style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; margin-bottom: 1.5rem; white-space: nowrap;">
+                    <input type="checkbox" required>
+                    <span>I agree to the <a href="#" style="color: var(--primary); font-weight: 600;">Terms & Conditions</a></span>
+                </label>
+                <button type="submit" class="btn-primary" style="width: 100%;">Create Account</button>
+                <p style="text-align: center; margin-top: 1.5rem; color: var(--text-sub);">
+                    Already have an account?
+                    <a href="#" id="show-login"
+                        style="color: var(--primary); text-decoration: none; font-weight: 600;">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Login | Carelytics AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/brand-icon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script>if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark-mode');</script>
+    <div class="nav-wrapper">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                Carelytics AI
+            </div>
+                        <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="analyze.html">Analyze</a>
+                <a href="reports.html">Reports</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="contact.html">Contact</a>
+                <a href="dr-login.html" class="btn-primary" style="padding: 0.4rem 1rem; margin: 0 0.5rem; text-decoration: none; background: #e0e7ff; color: var(--primary); border: 1px solid var(--primary);">Doctor Portal</a>
+                <a href="login.html" class="btn-primary" style="padding: 0.4rem 1rem; margin: 0; text-decoration: none;">Login</a>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌓</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container"
+        style="padding-top: 4rem; min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+        <div class="glass-card" style="max-width: 500px; width: 100%; padding: 3rem; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🩺</div>
+            <h1 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Doctor Portal</h1>
+            <p style="color: var(--text-sub); margin-bottom: 2rem;">Sign in to view and manage your appointments.</p>
+
+            <form id="dr-login-form">
+                <div class="form-group" style="text-align: left;">
+                    <label>Doctor Name</label>
+                    <select id="dr-name" required style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 0.95rem; margin-bottom: 1rem;">
+                        <option value="">Select your profile</option>
+                        <option value="Dr. Sana Tariq">Dr. Sana Tariq (Hematologist)</option>
+                        <option value="Dr. Kamran Ahmed">Dr. Kamran Ahmed (Endocrinologist)</option>
+                        <option value="Dr. Aisha Khan">Dr. Aisha Khan (Nutritionist)</option>
+                        <option value="Dr. Bilal Qureshi">Dr. Bilal Qureshi (Cardiologist)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label>Password PIN</label>
+                    <input type="password" id="dr-pin" placeholder="Enter your 4-digit PIN (Hint: 1234)" required>
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Login to Portal</button>
+            </form>
+            
+            <div id="dr-message" style="margin-top: 1rem; color: #ef4444; font-size: 0.9rem; display: none;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('dr-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('dr-name').value;
+            const pin = document.getElementById('dr-pin').value;
+            const msg = document.getElementById('dr-message');
+
+            if (!name) {
+                msg.textContent = "Please select your profile.";
+                msg.style.display = "block";
+                return;
+            }
+
+            // Simple demo authentication (PIN is 1234)
+            if (pin === "1234") {
+                localStorage.setItem('currentDoctor', name);
+                window.location.href = 'dr-dashboard.html';
+            } else {
+                msg.textContent = "Invalid PIN. For demo, use 1234.";
+                msg.style.display = "block";
+            }
+        });
+    </script>
+</html>
+
+

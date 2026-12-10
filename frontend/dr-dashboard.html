@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard | Carelytics AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/brand-icon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .appointment-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .appointment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .badge {
+            padding: 0.35rem 0.85rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background: #fef9c3;
+            color: #a16207;
+        }
+
+        .badge-accepted {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-completed {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .action-btn {
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-accept {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-accept:hover {
+            background: #059669;
+        }
+
+        .btn-complete {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-complete:hover {
+            background: #4338ca;
+        }
+
+        .btn-view-report {
+            background: #3b82f6;
+            color: white;
+            margin-top: 0.5rem;
+        }
+
+        .btn-view-report:hover {
+            background: #2563eb;
+        }
+
+        .patient-details {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            margin-top: 0.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.5rem;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body style="background: #f1f5f9;">
+    <script>if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark-mode');</script>
+    <div class="nav-wrapper">
+        <nav style="max-width: 1400px;">
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                Carelytics AI
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="analyze.html">Analyze</a>
+                <a href="reports.html">Reports</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="contact.html">Contact</a>
+                <a href="dr-login.html" class="btn-primary"
+                    style="padding: 0.4rem 1rem; margin: 0 0.5rem; text-decoration: none; background: #e0e7ff; color: var(--primary); border: 1px solid var(--primary);">Doctor
+                    Portal</a>
+                <span id="dr-header-name" style="font-weight: 600; color: var(--primary);">Dr. Name</span>
+                <button id="dr-logout" class="btn-primary"
+                    style="padding: 0.5rem 1rem; margin: 0; background: transparent; color: #ef4444; border: 1px solid #ef4444;">Logout</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container" style="max-width: 1400px; padding-top: 2rem; padding-bottom: 4rem;">
+
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+            <div class="glass-card" style="padding: 1.5rem;">
+                <h3 style="font-size: 1rem; color: var(--text-sub); margin-bottom: 0.5rem;">Total Patients</h3>
+                <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);" id="stat-total">0</div>
+            </div>
+            <div class="glass-card" style="padding: 1.5rem;">
+                <h3 style="font-size: 1rem; color: var(--text-sub); margin-bottom: 0.5rem;">Pending Appointments</h3>
+                <div style="font-size: 2.5rem; font-weight: 800; color: #f59e0b;" id="stat-pending">0</div>
+            </div>
+            <div class="glass-card" style="padding: 1.5rem;">
+                <h3 style="font-size: 1rem; color: var(--text-sub); margin-bottom: 0.5rem;">Upcoming Consultations</h3>
+                <div style="font-size: 2.5rem; font-weight: 800; color: #10b981;" id="stat-accepted">0</div>
+            </div>
+        </div>
+
+        <div class="glass-card" style="padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2>Appointments &amp; Patient Queue</h2>
+            </div>
+
+            <div id="appointments-list">
+                <!-- Appointments will be injected here via JS -->
+            </div>
+            <div id="no-appointments" style="display: none; text-align: center; padding: 3rem; color: var(--text-sub);">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">☕</div>
+                <h3>No appointments yet</h3>
+                <p>You have no scheduled appointments at the moment.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report View Modal -->
+    <div id="report-modal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:99999; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+        <div
+            style="background:white; border-radius:16px; padding:2rem; max-width:800px; width:90%; max-height:85vh; overflow-y:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h2 style="font-size:1.5rem;">Patient AI Report</h2>
+                <span onclick="document.getElementById('report-modal').style.display='none'"
+                    style="cursor:pointer; font-size:1.5rem; color:#94a3b8;">✕</span>
+            </div>
+            <div id="report-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Prescription Modal -->
+    <div id="prescription-modal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:99999; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+        <div
+            style="background:white; border-radius:16px; padding:2rem; max-width:600px; width:90%; max-height:90vh; overflow-y:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h2 style="font-size:1.5rem;">📝 Write Prescription</h2>
+                <span onclick="document.getElementById('prescription-modal').style.display='none'"
+                    style="cursor:pointer; font-size:1.5rem; color:#94a3b8;">✕</span>
+            </div>
+            <form id="prescription-form">
+                <input type="hidden" id="presc-appt-id">
+
+                <!-- Voice Scribe Toolbar -->
+                <div
+                    style="margin-bottom: 1.5rem; background: #e0e7ff; padding: 1rem; border-radius: 8px; border: 1px solid #c7d2fe; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong id="scribe-icon-anim" style="color: #3730a3; font-size: 1rem;">🎙️ AI Voice Scribe</strong>
+                        <p style="color: #4f46e5; font-size: 0.85rem; margin-top: 0.2rem;">Say <b>"Diagnosis is X,
+                                medicines are Y, notes are Z"</b> to auto-fill.</p>
+                        <div id="scribe-status" style="display:none; margin-top:0.5rem; font-size:0.8rem; color:#3730a3;">
+                            <span class="scribe-pulse"></span>Listening…
+                        </div>
+                        <div id="scribe-preview" style="margin-top:0.4rem; font-size:0.8rem; color:#4f46e5; font-style:italic;"></div>
+                    </div>
+                    <button type="button" id="start-scribe-btn"
+                        style="background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: background 0.3s;">
+                        🎤 Start Listening
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label>Diagnosis</label>
+                    <input type="text" id="presc-diagnosis" placeholder="e.g. Mild Hypertension" required
+                        style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:8px;">
+                </div>
+                <div class="form-group" style="margin-top:1rem;">
+                    <label>Medicines (Comma separated)</label>
+                    <textarea id="presc-medicines" placeholder="e.g. Aspirin 100mg - 1x Daily, Vitamin D - Weekly"
+                        required
+                        style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:8px; min-height:80px;"></textarea>
+                </div>
+                <div class="form-group" style="margin-top:1rem;">
+                    <label>Additional Notes</label>
+                    <textarea id="presc-notes" placeholder="e.g. Drink 8 glasses of water, revisit in 2 weeks"
+                        style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:8px; min-height:80px;"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:1.5rem;">Submit & Complete
+                    Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .scribe-pulse {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #dc2626;
+            border-radius: 50%;
+            margin-right: 5px;
+            box-shadow: 0 0 0 rgba(220, 38, 38, 0.4);
+            animation: scribePulseKey 1.5s infinite;
+        }
+
+        @keyframes scribePulseKey {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+            }
+        }
+    </style>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentDoctor = localStorage.getItem('currentDoctor');
+            if (!currentDoctor) {
+                window.location.href = 'dr-login.html';
+                return;
+            }
+
+            // --- AI Voice Scribe Logic ---
+            const scribeBtn = document.getElementById('start-scribe-btn');
+            let isScribing = false;
+            let recognition;
+
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRec();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+
+                scribeBtn.addEventListener('click', () => {
+                    if (isScribing) {
+                        recognition.stop();
+                        return;
+                    }
+                    isScribing = true;
+                    scribeBtn.innerHTML = '⏹️ Stop Scribe';
+                    scribeBtn.style.background = '#1e293b';
+                    document.getElementById('scribe-status').style.display = 'block';
+                    recognition.start();
+                });
+
+                recognition.onstart = () => {
+                    document.getElementById('scribe-icon-anim')?.classList.add('pulse-active');
+                };
+
+                recognition.onresult = (event) => {
+                    let interimTranscript = '';
+                    for (let i = event.resultIndex; i < event.results.length; ++i) {
+                        if (event.results[i].isFinal) {
+                            const originalTranscript = event.results[i][0].transcript;
+                            processTranscription(originalTranscript);
+                        } else {
+                            interimTranscript += event.results[i][0].transcript;
+                        }
+                    }
+                    document.getElementById('scribe-preview').textContent = interimTranscript;
+                };
+
+                function processTranscription(originalTranscript) {
+                    const transcript = originalTranscript.toLowerCase();
+                    console.log("Scribe heard:", transcript);
+
+                    let dIdx = transcript.indexOf('diagnosis');
+                    let mIdx = transcript.indexOf('medicine');
+                    let nIdx = transcript.indexOf('note');
+
+                    // Extraction logic
+                    if (dIdx !== -1) {
+                        let startMatch = transcript.substring(dIdx).match(/diagnosis\s+(is|are)?\s*/i);
+                        let startPos = startMatch ? dIdx + startMatch[0].length : dIdx + 9;
+                        let endPos = mIdx !== -1 && mIdx > dIdx ? mIdx : (nIdx !== -1 && nIdx > dIdx ? nIdx : transcript.length);
+                        document.getElementById('presc-diagnosis').value = originalTranscript.substring(startPos, endPos).trim();
+                    }
+
+                    if (mIdx !== -1) {
+                        let startMatch = transcript.substring(mIdx).match(/medicine[s]?\s+(is|are)?\s*/i);
+                        let startPos = startMatch ? mIdx + startMatch[0].length : mIdx + 9;
+                        let endPos = nIdx !== -1 && nIdx > mIdx ? nIdx : (dIdx !== -1 && dIdx > mIdx ? dIdx : transcript.length);
+                        let medsExtract = originalTranscript.substring(startPos, endPos).trim();
+                        // Capitalize and format
+                        document.getElementById('presc-medicines').value = medsExtract.replace(/ and /gi, ',');
+                    }
+
+                    if (nIdx !== -1) {
+                        let startMatch = transcript.substring(nIdx).match(/note[s]?\s+(is|are)?\s*/i);
+                        let startPos = startMatch ? nIdx + startMatch[0].length : nIdx + 5;
+                        let endPos = dIdx !== -1 && dIdx > nIdx ? dIdx : (mIdx !== -1 && mIdx > nIdx ? mIdx : transcript.length);
+                        document.getElementById('presc-notes').value = originalTranscript.substring(startPos, endPos).trim();
+                    }
+
+                    // Fallback
+                    if (dIdx === -1 && mIdx === -1 && nIdx === -1) {
+                        let currentNotes = document.getElementById('presc-notes').value;
+                        document.getElementById('presc-notes').value = currentNotes + (currentNotes ? ' ' : '') + originalTranscript;
+                    }
+
+                    resetScribe();
+                };
+
+                recognition.onerror = (event) => {
+                    console.error("Speech recognition error", event.error);
+                    resetScribe();
+                };
+
+                recognition.onend = () => {
+                    resetScribe();
+                };
+
+                function resetScribe() {
+                    isScribing = false;
+                    scribeBtn.innerHTML = '🎤 Start Listening';
+                    scribeBtn.style.background = '#ef4444';
+                }
+            } else {
+                scribeBtn.style.display = 'none';
+            }
+
+            document.getElementById('dr-header-name').textContent = currentDoctor;
+
+            document.getElementById('dr-logout').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('currentDoctor');
+                window.location.href = 'dr-login.html';
+            });
+
+            document.getElementById('prescription-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const apptId = document.getElementById('presc-appt-id').value;
+                const diag = document.getElementById('presc-diagnosis').value;
+                const meds = document.getElementById('presc-medicines').value.split(',').map(m => m.trim());
+                const notes = document.getElementById('presc-notes').value;
+
+                try {
+                    // Save Prescription
+                    await fetch(`http://127.0.0.1:8080/api/appointments/${apptId}/prescription`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ diagnosis: diag, medicines: meds, notes: notes })
+                    });
+
+                    // Mark Completed
+                    await updateStatus(apptId, 'Completed');
+                    document.getElementById('prescription-modal').style.display = 'none';
+                    e.target.reset();
+                } catch (e) {
+                    console.error("Prescription error:", e);
+                }
+            });
+
+            renderAppointments();
+        });
+
+        window.openPrescriptionModal = function (id) {
+            document.getElementById('presc-appt-id').value = id;
+            document.getElementById('prescription-modal').style.display = 'flex';
+        };
+
+        window.updateStatus = async function (id, newStatus) {
+            try {
+                const res = await fetch(`http://127.0.0.1:8080/api/appointments/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    alert(data.error || `Could not update appointment (HTTP ${res.status}).`);
+                }
+                await renderAppointments();
+            } catch (e) {
+                console.error(e);
+                alert('Network error: could not update the appointment. Is the server running?');
+            }
+        };
+
+        window.viewReport = function (dataStr) {
+            const report = JSON.parse(decodeURIComponent(dataStr));
+            const content = document.getElementById('report-modal-content');
+
+            let html = `
+                <div style="margin-bottom:1rem; padding:1rem; background:#f1f5f9; border-radius:8px;">
+                    <strong>Overall Status:</strong> ${report.overall_status}<br>
+                    <strong>Summary:</strong> ${report.summary}
+                </div>
+                <h4>Detected Markers:</h4>
+                <ul style="padding-left:1.5rem; margin-top:0.5rem; font-size:0.9rem;">
+            `;
+
+            report.analysis.forEach(m => {
+                html += `<li style="margin-bottom:0.5rem;">
+                    <strong>${m.marker}</strong>: ${m.value} ${m.unit} 
+                    <span style="color:${m.status === 'Normal' ? 'green' : 'red'}">(${m.status})</span>
+                    <p style="margin:0 0 0.5rem 0; color:#64748b; font-size:0.8rem;">${m.description || ''}</p>
+                </li>`;
+            });
+            html += `</ul>`;
+
+            content.innerHTML = html;
+            document.getElementById('report-modal').style.display = 'flex';
+        };
+
+        async function renderAppointments() {
+            const currentDoctor = localStorage.getItem('currentDoctor');
+
+            try {
+                const response = await fetch(`http://127.0.0.1:8080/api/appointments?doctor_name=${encodeURIComponent(currentDoctor)}`);
+                const myAppointments = await response.json();
+
+                const listEl = document.getElementById('appointments-list');
+                const noApptEl = document.getElementById('no-appointments');
+
+                document.getElementById('stat-total').textContent = myAppointments.length;
+                document.getElementById('stat-pending').textContent = myAppointments.filter(a => a.status === 'Pending').length;
+                document.getElementById('stat-accepted').textContent = myAppointments.filter(a => a.status === 'Accepted').length;
+
+                if (myAppointments.length === 0) {
+                    listEl.style.display = 'none';
+                    noApptEl.style.display = 'block';
+                    return;
+                }
+
+                listEl.style.display = 'block';
+                noApptEl.style.display = 'none';
+                listEl.innerHTML = '';
+
+                myAppointments.forEach(appt => {
+                    const card = document.createElement('div');
+                    card.className = 'appointment-card';
+
+                    let statusBadge = '';
+                    let actionBtns = '';
+
+                    if (appt.status === 'Pending') {
+                        statusBadge = '<span class="badge badge-pending">🕒 Pending</span>';
+                        actionBtns = `<button class="action-btn btn-accept" onclick="updateStatus(${appt.id}, 'Accepted')">Accept</button>`;
+                    } else if (appt.status === 'Accepted') {
+                        statusBadge = '<span class="badge badge-accepted">✅ Accepted</span>';
+                        actionBtns = `
+                            <a href="video-call.html?room=Carelytics_Appt_${appt.id}" target="_blank" class="action-btn" style="background:#4f46e5; color:white; text-decoration:none; text-align:center; display:block; margin-bottom:0.5rem;">Call Patient 📹</a>
+                            <button class="action-btn btn-complete" onclick="openPrescriptionModal(${appt.id})">Mark Completed & Prescribe</button>
+                        `;
+                    } else if (appt.status === 'Declined') {
+                        statusBadge = '<span class="badge" style="background:#fee2e2; color:#b91c1c;">❌ Declined</span>';
+                        actionBtns = '';
+                    } else {
+                        statusBadge = '<span class="badge badge-completed">📋 Completed</span>';
+                        actionBtns = '<span style="color:var(--text-sub); font-size:0.85rem;">Consultation done</span>';
+                    }
+
+                    let reportBtn = '';
+                    if (appt.report) {
+                        const encodedData = encodeURIComponent(JSON.stringify(appt.report));
+                        reportBtn = `<button class="action-btn btn-view-report" onclick="viewReport('${encodedData}')">📎 View Report</button>`;
+                    }
+
+                    const aptDate = new Date(appt.date);
+                    const dateStr = aptDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+
+                    card.innerHTML = `
+                        <div style="flex: 1; min-width: 250px;">
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                                <strong style="font-size: 1.15rem;">👤 ${appt.patient_name}</strong>
+                                ${statusBadge}
+                            </div>
+                            <div style="display:flex; gap:1.5rem; margin-bottom:0.75rem; font-size:0.9rem; color:var(--text-sub);">
+                                <span>📅 ${dateStr} at ${appt.time}</span>
+                                <span>⏳ Age: ${appt.patient_age} (${appt.patient_gender})</span>
+                            </div>
+                            <div class="patient-details">
+                                <div><strong>📞 Phone:</strong> ${appt.patient_phone}</div>
+                                <div><strong>✉️ Email:</strong> ${appt.patient_email}</div>
+                                <div style="grid-column: 1 / -1;"><strong>🩺 Reason:</strong> ${appt.reason}</div>
+                            </div>
+                            ${reportBtn}
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem; min-width: 120px; text-align: right;">
+                            ${actionBtns}
+                            ${appt.status === 'Pending' ? `<button class="action-btn" style="background:#f1f5f9; color:#ef4444;" onclick="updateStatus(${appt.id}, 'Declined')">Decline</button>` : ''}
+                        </div>
+                    `;
+                    listEl.appendChild(card);
+                });
+            } catch (e) {
+                console.error("Error loading appointments:", e);
+            }
+        }
+    </script>
+    <script>
+        // Callback required by the Google Translate widget script (prevents a console error).
+        function googleTranslateElementInit() {}
+    </script>
+    <script type="text/javascript"
+        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>

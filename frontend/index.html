@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carelytics AI | Health Insights</title>
+    <link rel="icon" type="image/svg+xml" href="assets/brand-icon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script>if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark-mode');</script>
+    <div class="bg-medical-nodes"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="health-marquee">
+        <div class="marquee-content">
+            <span>💡 Tip: Drinking 8 glasses of water daily improves metabolite clearance.</span>
+            <span>💡 Tip: High-fiber diets can reduce cholesterol by up to 10%.</span>
+            <span>💡 Tip: Regular 30-minute walks lower the risk of hypertension.</span>
+            <span>💡 Tip: Carelytics AI detects 5 major clinical conditions instantly.</span>
+            <span>💡 Tip: Leafy greens like spinach are rich in magnesium, supporting heart health.</span>
+            <span>💡 Tip: Quality sleep of 7-9 hours is essential for hormonal balance.</span>
+            <span>💡 Tip: Reducing sodium intake can significantly lower blood pressure.</span>
+            <span>💡 Tip: Vitamin D is crucial for bone density and immune function.</span>
+        </div>
+    </div>
+    <div class="nav-wrapper">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                Carelytics AI
+            </div>
+                        <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="analyze.html">Analyze</a>
+                <a href="reports.html">Reports</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="contact.html">Contact</a>
+                <a href="dr-login.html" class="btn-primary" style="padding: 0.4rem 1rem; margin: 0 0.5rem; text-decoration: none; background: #e0e7ff; color: var(--primary); border: 1px solid var(--primary);">Doctor Portal</a>
+                <a href="login.html" class="btn-primary" style="padding: 0.4rem 1rem; margin: 0; text-decoration: none;">Login</a>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌓</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container">
+        <section class="hero reveal">
+            <span class="badge-ai">Precision Medicine Redefined</span>
+            <h1>AI-Driven Health Insights <br>at Your Fingertips</h1>
+            <p class="tagline">Empowering patients with instant medical report interpretation and personalized health
+                roadmaps. Science-backed, AI-powered.</p>
+            <div style="margin-top: 3rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="analyze.html" class="btn-primary" style="text-decoration: none;">Start Analysis Now</a>
+                <a href="doctors.html" class="btn-primary"
+                    style="text-decoration: none; background: white; color: var(--primary); border: 1px solid var(--primary);">Find
+                    a Doctor</a>
+            </div>
+
+            <!-- Stats Highlights -->
+            <div class="stats-section reveal">
+                <div class="stats-grid">
+                    <div class="stat-item reveal">
+                        <h2 class="counter">50k+</h2>
+                        <p>Reports Analyzed</p>
+                    </div>
+                    <div class="stat-item reveal">
+                        <h2 class="counter">99.8%</h2>
+                        <p>OCR Accuracy</p>
+                    </div>
+                    <div class="stat-item reveal">
+                        <h2 class="counter">1.2M</h2>
+                        <p>Health Tips Served</p>
+                    </div>
+                    <div class="stat-item reveal">
+                        <h2>24/7</h2>
+                        <p>Clinical Support</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Bar -->
+            <div class="trust-bar reveal" style="margin-top: 5rem;">
+                <div class="trust-logo"><span>🏥</span> MayoClinic Res.</div>
+                <div class="trust-logo"><span>�</span> BioTech Labs</div>
+                <div class="trust-logo"><span>⚕️</span> HealthLine Pro</div>
+                <div class="trust-logo"><span>🧬</span> Genomix AI</div>
+            </div>
+        </section>
+
+
+        <!-- Interactive BMI Tool -->
+        <section class="py-20 reveal">
+            <div class="container">
+                <div class="bmi-tool">
+                    <h2 style="text-align: center; margin-bottom: 2rem;">Check Your BMI</h2>
+                    <div class="bmi-inputs">
+                        <div>
+                            <label>Height (cm)</label>
+                            <input type="number" id="bmi-height" placeholder="e.g. 175">
+                        </div>
+                        <div>
+                            <label>Weight (kg)</label>
+                            <input type="number" id="bmi-weight" placeholder="e.g. 70">
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="calculateBMI()" style="width: 100%;">Calculate My BMI</button>
+                    <div id="bmi-result" class="bmi-result">
+                        <h3 id="bmi-score">--</h3>
+                        <p id="bmi-category">Enter details above</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it Works -->
+        <section class="py-12 reveal-hidden">
+            <div class="section-title">
+                <span class="badge-ai"
+                    style="background: rgba(16, 185, 129, 0.1); color: var(--accent); border-color: rgba(16, 185, 129, 0.2);">Simple
+                    3-Step Process</span>
+                <h2>How Carelytics AI Works</h2>
+                <p>Decoding your medical data has never been this easy or accurate.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="feature-icon"
+                        style="margin: 0 auto 1.5rem; background: #e0f2fe; color: var(--secondary);">📤</div>
+                    <h3>Upload Report</h3>
+                    <p style="color: var(--text-sub); font-size: 0.9rem;">Upload any blood test, scan, or prescription
+                        in PDF or Image format.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="feature-icon"
+                        style="margin: 0 auto 1.5rem; background: #e0e7ff; color: var(--primary);">🧠</div>
+                    <h3>AI Extraction</h3>
+                    <p style="color: var(--text-sub); font-size: 0.9rem;">Our specialized medical OCR extracts markers
+                        and detects anomalies instantly.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="feature-icon" style="margin: 0 auto 1.5rem; background: #dcfce7; color: var(--accent);">
+                        📊</div>
+                    <h3>Get Roadmap</h3>
+                    <p style="color: var(--text-sub); font-size: 0.9rem;">Receive personalized diet, lifestyle, and
+                        clinical recommendations immediately.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Features Grid -->
+        <section class="py-12 reveal-hidden">
+            <div class="section-title">
+                <span class="badge-ai">Enterprise Grade</span>
+                <h2>Comprehensive Health Ecosystem</h2>
+                <p>Everything you need to manage, understand, and optimize your health in one place. No medical degree
+                    required.</p>
+            </div>
+            <div class="dr-grid">
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon">🔬</div>
+                    <h3>Smart Extraction</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6;">Advanced OCR powered by
+                        proprietary algorithms reads through complex blood tests, vitals, and metabolic panels
+                        instantly.</p>
+                </div>
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Disease Screening</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6;">Early identification of
+                        markers linked to Anemia, Diabetes, Hypertension, and over 15+ other metabolic conditions.</p>
+                </div>
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon">🍎</div>
+                    <h3>Clinical Guidance</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6;">Receive evidence-based
+                        recommendations for nutrition, lifestyle adjustments, and when to seek specialist advice.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section class="reveal-hidden">
+            <div class="cta-banner">
+                <div class="blob blob-1" style="opacity: 0.1; width: 500px; height: 500px; top: -250px; right: -250px;">
+                </div>
+                <h2>Ready to Own Your Health Data?</h2>
+                <p>Join over 50,000 users who are using AI to stay ahead of their health. Start your analysis in
+                    seconds.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="analyze.html" class="btn-primary" style="text-decoration: none;">Scan My First Report</a>
+                    <a href="doctors.html" class="btn-primary"
+                        style="text-decoration: none; background: transparent; border: 1px solid white; color: white;">Speak
+                        to a Care Manager</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 reveal">
+            <div class="container">
+                <div class="section-title">
+                    <span class="badge-ai">Social Proof</span>
+                    <h2>Trust from Millions</h2>
+                    <p>Real people, real results. Hear from the community staying ahead with AI.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="testimonial-card reveal">
+                        <p>"Carelytics AI helped me understand my blood report in seconds. The roadmap it provided was
+                            exactly what my doctor recommended later."</p>
+                        <div class="test-user">
+                            <div style="font-size: 2rem;">👤</div>
+                            <div>
+                                <strong>Sana Tariq</strong>
+                                <p style="font-size: 0.8rem; color: var(--text-sub);">Pro Member</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal">
+                        <p>"The AI assistant is incredibly knowledgeable. It's like having a clinical consultant
+                            available 24/7 at my fingertips."</p>
+                        <div class="test-user">
+                            <div style="font-size: 2rem;">👨‍⚕️</div>
+                            <div>
+                                <strong>Dr. Saad Mahmood</strong>
+                                <p style="font-size: 0.8rem; color: var(--text-sub);">Verified Practitioner</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal">
+                        <p>"As a fitness enthusiast, tracking my metabolic markers has never been this easy. The trends
+                            feature is a game changer."</p>
+                        <div class="test-user">
+                            <div style="font-size: 2rem;">🏋️‍♂️</div>
+                            <div>
+                                <strong>Bilal Qureshi</strong>
+                                <p style="font-size: 0.8rem; color: var(--text-sub);">Early Adopter</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="py-20 reveal">
+            <div class="container">
+                <div class="section-title">
+                    <span class="badge-ai">Simple Pricing</span>
+                    <h2>Investment in Your Longevity</h2>
+                    <p>Unlock the full power of clinical AI with one of our tailored plans.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card reveal">
+                        <h3>Starter</h3>
+                        <div class="price">$0<span>/mo</span></div>
+                        <ul class="pricing-features">
+                            <li>Check 2 Reports / mo</li>
+                            <li>Basic AI Analysis</li>
+                            <li>Standard Support</li>
+                            <li>Community Access</li>
+                        </ul>
+                        <a href="analyze.html" class="btn-primary"
+                            style="background: #f1f5f9; color: var(--text-main); box-shadow: none;">Current Plan</a>
+                    </div>
+                    <div class="pricing-card popular reveal">
+                        <div
+                            style="background: var(--primary); color: white; padding: 0.25rem 1rem; border-radius: 100px; font-size: 0.75rem; display: inline-block; margin-bottom: 1rem;">
+                            MOST POPULAR</div>
+                        <h3>Pro Elite</h3>
+                        <div class="price">$19<span>/mo</span></div>
+                        <ul class="pricing-features">
+                            <li>Check Unlimited Reports</li>
+                            <li>Deep Clinical Benchmarks</li>
+                            <li>Priority Expert Support</li>
+                            <li>Download PDF Roadmap</li>
+                            <li>Advanced Health Trends</li>
+                        </ul>
+                        <button class="btn-primary">Go Pro Now</button>
+                    </div>
+                    <div class="pricing-card reveal">
+                        <h3>Family</h3>
+                        <div class="price">$49<span>/mo</span></div>
+                        <ul class="pricing-features">
+                            <li>5 User Slots</li>
+                            <li>Full Pro Access for All</li>
+                            <li>Concierge Account Manager</li>
+                            <li>Shared Health Trends</li>
+                        </ul>
+                        <button class="btn-primary">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="container reveal">
+            <div class="newsletter-section">
+                <div class="newsletter-content">
+                    <h2>Join Our Health Newsletter</h2>
+                    <p>Get AI-powered health tips, medical news, and clinical updates delivered to your inbox weekly.
+                    </p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit" class="btn-primary" style="margin-top: 0;">Subscribe Now</button>
+                    </form>
+                </div>
+                <!-- Decorative Blobs for Newsletter -->
+                <div class="blob"
+                    style="background: rgba(255,255,255,0.1); width: 200px; height: 200px; top: -50px; left: -50px;">
+                </div>
+                <div class="blob"
+                    style="background: rgba(255,255,255,0.1); width: 150px; height: 150px; bottom: -30px; right: -30px;">
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-12 reveal-hidden" style="max-width: 800px; margin: 0 auto;">
+            <div class="section-title">
+                <h2>Got Questions?</h2>
+                <p>Learn more about how we protect your data and provide insights.</p>
+            </div>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <div class="faq-q">Is my medical data secure? <span>+</span></div>
+                    <div class="faq-a">Absolutely. We use AES-256 bank-grade encryption and we never store your original
+                        files longer than necessary for analysis. We are built with HIPAA-compliance in mind.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">How accurate are the AI insights? <span>+</span></div>
+                    <div class="faq-a">Our precision engine is validated against thousands of clinical datasets. While
+                        not a diagnosis, it provides 99.8% accurate markers compared to lab results.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Does this replace a doctor's visit? <span>+</span></div>
+                    <div class="faq-a">No. Carelytics AI is an interpretation tool designed to help you understand your
+                        reports. You should always consult a licensed medical professional for clinical diagnosis and
+                        treatment.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">What report formats are supported? <span>+</span></div>
+                    <div class="faq-a">We support PDF, JPG, and PNG files. For the best accuracy, ensure the scans are
+                        clear and well-lit.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Can I share my analysis with a specialist? <span>+</span></div>
+                    <div class="faq-a">Yes! You can download your AI-interpreted report as a PDF and share it directly
+                        with your doctor during your visit or via our "Connect with Dr" page.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">How many reports can I analyze for free? <span>+</span></div>
+                    <div class="faq-a">Our Free plan allows you to analyze up to 2 reports per month. For unlimited
+                        access and deeper insights, check out our Pro plan.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-btn" id="chat-toggle">💬</div>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <div>
+                    <h4 style="font-size: 1rem;">Carelytics Assistant</h4>
+                    <span style="font-size: 0.75rem; opacity: 0.8;">Online & Ready to Help</span>
+                </div>
+                <span style="cursor: pointer;" id="chat-close">✕</span>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="chat-msg bot">Hello! I'm your AI health assistant. How can I help you today?</div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" class="chat-input" placeholder="Ask a health question..." id="chat-input">
+                <button class="btn-primary" style="margin: 0; padding: 0.5rem 1rem;" id="chat-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-main" style="padding: 6rem 0 3rem; background: #0f172a; color: white;">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col" style="flex: 2;">
+                    <div class="logo" style="color: white; margin-bottom: 1.5rem; font-size: 1.8rem;">Carelytics AI
+                    </div>
+                    <p style="color: #94a3b8; font-size: 1rem; line-height: 1.8; max-width: 300px;">
+                        Redefining precision medicine through clinical-grade AI interpretation. Trusted by thousands
+                        worldwide.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.1rem; color: #f8fafc;">Ecosystem</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.8rem;"><a href="analyze.html"
+                                style="color: #94a3b8; text-decoration: none; transition: color 0.3s;">Report
+                                Analyzer</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="doctors.html"
+                                style="color: #94a3b8; text-decoration: none; transition: color 0.3s;">Find
+                                Specialists</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="dashboard.html"
+                                style="color: #94a3b8; text-decoration: none; transition: color 0.3s;">Health
+                                Analytics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.1rem; color: #f8fafc;">Enterprise</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.8rem;"><a href="#"
+                                style="color: #94a3b8; text-decoration: none;">Clinical Trials</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="#"
+                                style="color: #94a3b8; text-decoration: none;">API Access</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="contact.html"
+                                style="color: #94a3b8; text-decoration: none;">Partnership</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" style="flex: 1.5;">
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.1rem; color: #f8fafc;">Global Briefing</h4>
+                    <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">Clinical insights delivered to
+                        your inbox.</p>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="email" placeholder="professional@email.com"
+                            style="flex: 1; padding: 0.8rem; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: white;">
+                        <button class="btn-primary" style="margin-top: 0; padding: 0.8rem 1.2rem;" onclick="window.location.href='dr-login.html'">Join Network</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; border-top: 1px solid #1e293b; margin-top: 5rem; padding-top: 3rem;">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+                    <p style="font-size: 0.9rem; color: #64748b;">&copy; 2026 Carelytics AI. Part of the Global Health
+                        Network.</p>
+                    <div style="display: flex; gap: 2rem; opacity: 0.8; font-size: 0.85rem; color: #f8fafc;">
+                        <span>� ISO 27001</span>
+                        <span>�️ GDPR Compliant</span>
+                        <span>🏥 HIPAA Ready</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

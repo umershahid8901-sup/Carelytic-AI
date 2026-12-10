@@ -1,0 +1,10 @@
+flask
+flask-cors
+google-genai
+pytesseract
+Pillow
+numpy
+opencv-python
+python-dotenv
+flask-sqlalchemy
+gtts

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Types of Reports | Carelytics AI</title>
+    <meta name="description" content="Learn about the different types of medical reports we can analyze.">
+    <link rel="icon" type="image/svg+xml" href="assets/brand-icon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script>if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark-mode');</script>
+    <div class="health-marquee">
+        <div class="marquee-content">
+            <span>💧 Tip: Drinking 8 glasses of water daily improves metabolite clearance.</span>
+            <span>🥦 Tip: High-fiber diets can reduce cholesterol by up to 10%.</span>
+            <span>🚶 Tip: Regular 30-minute walks lower the risk of hypertension.</span>
+            <span>🤖 Tip: Carelytics AI detects 5 major clinical conditions instantly.</span>
+            <span>🌿 Tip: Leafy greens like spinach are rich in magnesium, supporting heart health.</span>
+            <span>😴 Tip: Quality sleep of 7-9 hours is essential for hormonal balance.</span>
+            <span>🧂 Tip: Reducing sodium intake can significantly lower blood pressure.</span>
+            <span>☀️ Tip: Vitamin D is crucial for bone density and immune function.</span>
+            <span>💧 Tip: Drinking 8 glasses of water daily improves metabolite clearance.</span>
+            <span>🥦 Tip: High-fiber diets can reduce cholesterol by up to 10%.</span>
+            <span>🚶 Tip: Regular 30-minute walks lower the risk of hypertension.</span>
+            <span>🤖 Tip: Carelytics AI detects 5 major clinical conditions instantly.</span>
+        </div>
+    </div>
+    <div class="nav-wrapper">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                Carelytics AI
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="analyze.html">Analyze</a>
+                <a href="reports.html">Reports</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="contact.html">Contact</a>
+                <a href="dr-login.html" class="btn-primary" style="padding: 0.4rem 1rem; margin: 0 0.5rem; text-decoration: none; background: #e0e7ff; color: var(--primary); border: 1px solid var(--primary);">Doctor Portal</a>
+                <a href="login.html" class="btn-primary" style="padding: 0.4rem 1rem; margin: 0; text-decoration: none;">Login</a>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌓</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container">
+        <header class="hero reveal" style="padding: 4rem 1rem;">
+            <span class="badge-ai">Comprehensive Analysis</span>
+            <h1>Types of Medical Reports<br>We Can Analyze</h1>
+            <p class="tagline">Our AI is trained to extract and interpret data from various medical diagnostic reports.
+                Choose your report type below.</p>
+        </header>
+
+        <section class="py-12 reveal-hidden">
+            <div class="dr-grid">
+                <!-- Blood Test Reports -->
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon" style="margin: 0 auto 1.5rem;">🩸</div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Complete Blood Count (CBC)</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 1.5rem;">
+                        Analyzes hemoglobin, WBC, RBC, platelets, and other blood markers to detect anemia, infections,
+                        and blood disorders.
+                    </p>
+                    <ul style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 1.5rem;">
+                        <li>✅ Hemoglobin levels</li>
+                        <li>✅ White blood cell count</li>
+                        <li>✅ Platelet count</li>
+                        <li>✅ Red blood cell indices</li>
+                    </ul>
+                    <a href="analyze.html" class="btn-primary"
+                        style="width: 100%; text-decoration: none; text-align: center;">Analyze CBC</a>
+                </div>
+
+                <!-- Lipid Profile -->
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon" style="margin: 0 auto 1.5rem; background: #fef2f2; color: #ef4444;">❤️
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Lipid Profile</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 1.5rem;">
+                        Evaluates cholesterol levels (HDL, LDL, VLDL) and triglycerides to assess cardiovascular health
+                        risk.
+                    </p>
+                    <ul style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 1.5rem;">
+                        <li>✅ Total cholesterol</li>
+                        <li>✅ HDL &amp; LDL levels</li>
+                        <li>✅ Triglycerides</li>
+                        <li>✅ Cholesterol ratio</li>
+                    </ul>
+                    <a href="analyze.html" class="btn-primary"
+                        style="width: 100%; text-decoration: none; text-align: center;">Analyze Lipid Profile</a>
+                </div>
+
+                <!-- Diabetes Panel -->
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon" style="margin: 0 auto 1.5rem; background: #fef3c7; color: #f59e0b;">🍬
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Diabetes Panel (HbA1c)</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 1.5rem;">
+                        Measures blood glucose levels and HbA1c to diagnose and monitor diabetes and prediabetes
+                        conditions.
+                    </p>
+                    <ul style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 1.5rem;">
+                        <li>✅ Fasting blood sugar</li>
+                        <li>✅ HbA1c percentage</li>
+                        <li>✅ Random glucose</li>
+                        <li>✅ Insulin levels</li>
+                    </ul>
+                    <a href="analyze.html" class="btn-primary"
+                        style="width: 100%; text-decoration: none; text-align: center;">Analyze Diabetes Panel</a>
+                </div>
+
+                <!-- Liver Function Test -->
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon" style="margin: 0 auto 1.5rem; background: #dcfce7; color: #059669;">🫀
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Liver Function Test (LFT)</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 1.5rem;">
+                        Assesses liver enzymes, bilirubin, and protein levels to evaluate liver health and detect liver
+                        diseases.
+                    </p>
+                    <ul style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 1.5rem;">
+                        <li>✅ ALT &amp; AST enzymes</li>
+                        <li>✅ Bilirubin levels</li>
+                        <li>✅ Albumin &amp; protein</li>
+                        <li>✅ Alkaline phosphatase</li>
+                    </ul>
+                    <a href="analyze.html" class="btn-primary"
+                        style="width: 100%; text-decoration: none; text-align: center;">Analyze LFT</a>
+                </div>
+
+                <!-- Kidney Function Test -->
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon" style="margin: 0 auto 1.5rem; background: #e0e7ff; color: #4338ca;">🫘
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Kidney Function Test (KFT)</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 1.5rem;">
+                        Evaluates creatinine, urea, and electrolyte levels to assess kidney function and detect renal
+                        disorders.
+                    </p>
+                    <ul style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 1.5rem;">
+                        <li>✅ Creatinine levels</li>
+                        <li>✅ Blood urea nitrogen</li>
+                        <li>✅ Electrolytes (Na, K)</li>
+                        <li>✅ GFR estimation</li>
+                    </ul>
+                    <a href="analyze.html" class="btn-primary"
+                        style="width: 100%; text-decoration: none; text-align: center;">Analyze KFT</a>
+                </div>
+
+                <!-- Thyroid Profile -->
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon" style="margin: 0 auto 1.5rem; background: #f3e8ff; color: #9333ea;">🦋
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Thyroid Profile</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 1.5rem;">
+                        Measures TSH, T3, and T4 hormone levels to diagnose hypothyroidism, hyperthyroidism, and other
+                        thyroid disorders.
+                    </p>
+                    <ul style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 1.5rem;">
+                        <li>✅ TSH levels</li>
+                        <li>✅ T3 &amp; T4 hormones</li>
+                        <li>✅ Free T3 &amp; Free T4</li>
+                        <li>✅ Thyroid antibodies</li>
+                    </ul>
+                    <a href="analyze.html" class="btn-primary"
+                        style="width: 100%; text-decoration: none; text-align: center;">Analyze Thyroid</a>
+                </div>
+
+                <!-- Vitamin Deficiency -->
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon" style="margin: 0 auto 1.5rem; background: #fff7ed; color: #ea580c;">💊
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Vitamin Deficiency Panel</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 1.5rem;">
+                        Tests for vitamin D, B12, folate, and other essential vitamins to identify nutritional
+                        deficiencies.
+                    </p>
+                    <ul style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 1.5rem;">
+                        <li>✅ Vitamin D levels</li>
+                        <li>✅ Vitamin B12</li>
+                        <li>✅ Folate (B9)</li>
+                        <li>✅ Iron &amp; ferritin</li>
+                    </ul>
+                    <a href="analyze.html" class="btn-primary"
+                        style="width: 100%; text-decoration: none; text-align: center;">Analyze Vitamins</a>
+                </div>
+
+                <!-- Urine Analysis -->
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon" style="margin: 0 auto 1.5rem; background: #e0f2fe; color: #0369a1;">🧪
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Urine Analysis</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 1.5rem;">
+                        Examines urine for proteins, glucose, ketones, and other substances to detect urinary tract and
+                        kidney issues.
+                    </p>
+                    <ul style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 1.5rem;">
+                        <li>✅ Protein in urine</li>
+                        <li>✅ Glucose levels</li>
+                        <li>✅ pH &amp; specific gravity</li>
+                        <li>✅ Blood &amp; ketones</li>
+                    </ul>
+                    <a href="analyze.html" class="btn-primary"
+                        style="width: 100%; text-decoration: none; text-align: center;">Analyze Urine Test</a>
+                </div>
+
+                <!-- General Health Checkup -->
+                <div class="glass-card dr-card" style="padding: 2.5rem;">
+                    <div class="feature-icon" style="margin: 0 auto 1.5rem; background: #fce7f3; color: #db2777;">🏥
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1rem;">General Health Checkup</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 1.5rem;">
+                        Comprehensive panel including multiple tests for overall health assessment and preventive care.
+                    </p>
+                    <ul style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 1.5rem;">
+                        <li>✅ Complete blood count</li>
+                        <li>✅ Metabolic panel</li>
+                        <li>✅ Lipid &amp; glucose</li>
+                        <li>✅ Liver &amp; kidney tests</li>
+                    </ul>
+                    <a href="analyze.html" class="btn-primary"
+                        style="width: 100%; text-decoration: none; text-align: center;">Analyze Full Checkup</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="reveal-hidden">
+            <div class="cta-banner">
+                <h2>Don't See Your Report Type?</h2>
+                <p>Our AI is constantly learning. Upload any medical report and we'll do our best to extract meaningful
+                    insights.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="analyze.html" class="btn-primary" style="text-decoration: none;">Try Analyzing Now</a>
+                    <a href="contact.html" class="btn-primary"
+                        style="text-decoration: none; background: transparent; border: 1px solid white; color: white;">Request
+                        New Report Type</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer-main">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white; margin-bottom: 1.5rem;">Carelytics AI</div>
+                <p style="color: #94a3b8; font-size: 0.9rem;">Advanced medical report interpretation powered by AI.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="analyze.html">AI Analyzer</a></li>
+                    <li><a href="reports.html">Report Types</a></li>
+                    <li><a href="doctors.html">Doctor Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-btn" id="chat-toggle">💬</div>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <div>
+                    <h4 style="font-size: 1rem;">Carelytics Assistant</h4>
+                    <span style="font-size: 0.75rem; opacity: 0.8;">Online &amp; Ready to Help</span>
+                </div>
+                <span style="cursor: pointer;" id="chat-close">✕</span>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="chat-msg bot">Hello! I'm your AI health assistant. How can I help you today?</div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" class="chat-input" placeholder="Ask a health question..." id="chat-input">
+                <button class="btn-primary" style="margin: 0; padding: 0.5rem 1rem;" id="chat-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+
+</html>

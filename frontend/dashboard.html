@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Dashboard | Carelytics AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/brand-icon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <script>if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark-mode');</script>
+    <div class="nav-wrapper">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                Carelytics AI
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="analyze.html">Analyze</a>
+                <a href="reports.html">Reports</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="contact.html">Contact</a>
+                <a href="dr-login.html" class="btn-primary" style="padding: 0.4rem 1rem; margin: 0 0.5rem; text-decoration: none; background: #e0e7ff; color: var(--primary); border: 1px solid var(--primary);">Doctor Portal</a>
+                <span id="user-name" style="color: var(--primary); font-weight: 600;"></span>
+                <button onclick="logout()" class="btn-primary" style="padding: 0.5rem 1rem; margin: 0;">Logout</button>
+                </div>
+        </nav>
+    </div>
+
+    <!-- Profile Switch Overlay -->
+    <div id="profile-switch-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.9); z-index:200000; align-items:center; justify-content:center; backdrop-filter:blur(10px); flex-direction:column;">
+        <div class="loader" style="border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite;"></div>
+        <h2 style="margin-top:1.5rem; color:var(--primary); font-family:'Outfit', sans-serif;">Switching Profile...</h2>
+        <p style="color:var(--text-sub);">Loading family medical records</p>
+    </div>
+
+    <div class="container" style="padding-top: 4rem;">
+        <div class="db-grid">
+            <aside class="db-sidebar">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div
+                        style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">
+                        👤</div>
+                    <h3 id="sidebar-name">Loading...</h3>
+                    
+                    <!-- Family Profile Switcher -->
+                    <div style="margin-top: 1rem; padding: 0.5rem; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <select id="profile-switcher" style="width: 100%; border: none; background: transparent; font-size: 0.85rem; font-weight: 600; color: var(--primary); cursor: pointer; outline: none;">
+                            <option value="primary">Me (Primary Account)</option>
+                        </select>
+                        <button onclick="document.getElementById('family-modal').style.display='flex'" style="margin-top: 0.5rem; background: none; border: none; color: var(--text-sub); font-size: 0.75rem; cursor: pointer; text-decoration: underline;">+ Add Family Member</button>
+                    </div>
+                </div>
+
+                <!-- Family Member Modal -->
+                <div id="family-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:99999; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+                    <div style="background:white; border-radius:16px; padding:2rem; max-width:400px; width:90%;">
+                        <h2 style="font-size:1.25rem; margin-bottom:1.5rem;">👨‍👩‍👧‍👦 Add Family Member</h2>
+                        <form id="add-family-form">
+                            <div style="margin-bottom:1rem;">
+                                <label style="display:block; font-size:0.85rem; margin-bottom:0.4rem;">Full Name</label>
+                                <input type="text" id="family-name" required style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:8px;">
+                            </div>
+                            <div style="margin-bottom:1rem;">
+                                <label style="display:block; font-size:0.85rem; margin-bottom:0.4rem;">Relationship</label>
+                                <select id="family-rel" style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:8px;">
+                                    <option>Parent</option>
+                                    <option>Child</option>
+                                    <option>Spouse</option>
+                                    <option>Sibling</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div style="margin-bottom:1.5rem;">
+                                <label style="display:block; font-size:0.85rem; margin-bottom:0.4rem;">Age</label>
+                                <input type="number" id="family-age" required style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:8px;">
+                            </div>
+                            <div style="display:flex; gap:1rem;">
+                                <button type="button" onclick="document.getElementById('family-modal').style.display='none'" style="flex:1; padding:0.75rem; border-radius:8px; border:1px solid #e2e8f0; background:none;">Cancel</button>
+                                <button type="submit" class="btn-primary" style="flex:2;">Add Member</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <p style="color: var(--text-sub); font-size: 0.9rem;">Pro Member</p>
+
+                <!-- Health Score -->
+                <div class="glass-card" style="padding: 1.5rem; margin-bottom: 1.5rem; text-align: center;">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-sub); font-size: 0.9rem;">Health Score</h4>
+                    <div style="font-size: 3rem; font-weight: 800; color: var(--accent);" id="health-score">--</div>
+                    <p style="font-size: 0.8rem; color: var(--text-sub); margin-top: 0.5rem;">Excellent</p>
+                </div>
+
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; padding: 0;">
+                    <li>
+                        <button onclick="showSection('overview')" class="btn-primary"
+                            style="width: 100%; text-align: left; background: var(--primary); color: white; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; border: none; cursor: pointer;">
+                            <span>📊</span> <span>Overview</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showSection('reports')" class="btn-primary"
+                            style="width: 100%; text-align: left; background: transparent; color: var(--text-main); box-shadow: none; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; border: 1px solid #e2e8f0; cursor: pointer;">
+                            <span>📋</span> <span>My Reports</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showSection('medications')" class="btn-primary"
+                            style="width: 100%; text-align: left; background: transparent; color: var(--text-main); box-shadow: none; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; border: 1px solid #e2e8f0; cursor: pointer;">
+                            <span>💊</span> <span>Medications</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showSection('prescriptions')" class="btn-primary"
+                            style="width: 100%; text-align: left; background: transparent; color: var(--text-main); box-shadow: none; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; border: 1px solid #e2e8f0; cursor: pointer;">
+                            <span>📄</span> <span>Prescriptions</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showSection('trends')" class="btn-primary"
+                            style="width: 100%; text-align: left; background: transparent; color: var(--text-main); box-shadow: none; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; border: 1px solid #e2e8f0; cursor: pointer;">
+                            <span>📈</span> <span>Health Trends</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showSection('appointments')" class="btn-primary"
+                            style="width: 100%; text-align: left; background: transparent; color: var(--text-main); box-shadow: none; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; border: 1px solid #e2e8f0; cursor: pointer;">
+                            <span>👨‍⚕️</span> <span>Book Appointment</span>
+                        </button>
+                    </li>
+                    <li style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                        <a href="profile.html" class="btn-primary"
+                            style="width: 100%; text-align: left; background: transparent; color: var(--text-main); box-shadow: none; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; border: 1px solid #e2e8f0; cursor: pointer;">
+                            <span>⚙️</span> <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+
+            <main class="db-main">
+                <!-- Welcome Section -->
+                <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h2>Welcome back, <span id="welcome-name">User</span>! 👋</h2>
+                    <p style="color: var(--text-sub);">Last updated: <span id="last-update">Today</span></p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div id="quick-stats-section" class="stat-row" style="margin-bottom: 2rem;">
+                    <div class="stat-card glass-card">
+                        <span style="font-size: 0.9rem; font-weight: 600;">Total Reports</span>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--primary);" id="total-reports">0
+                        </div>
+                        <span style="color: var(--accent); font-size: 0.8rem;">● All Time</span>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <span style="font-size: 0.9rem; font-weight: 600;">Avg Health Score</span>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--accent);" id="avg-score">--</div>
+                        <span style="color: var(--accent); font-size: 0.8rem;">● Excellent</span>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <span style="font-size: 0.9rem; font-weight: 600;">Medications</span>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--secondary);" id="med-count">0</div>
+                        <span style="color: var(--secondary); font-size: 0.8rem;">● Active</span>
+                    </div>
+                </div>
+
+                <!-- Health Trends Graph -->
+                <div id="health-trends-section" class="glass-card" style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 2rem;">Health Trends (Last 6 Months)</h3>
+                    <canvas id="healthChart" style="max-height: 300px;"></canvas>
+                </div>
+
+                <!-- Appointments History -->
+                <div class="glass-card" style="margin-bottom: 2rem;" id="patient-appts-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h3 style="margin: 0;">My Appointments</h3>
+                        <button onclick="showSection('book-appt')" class="btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; text-decoration: none; margin: 0; border:none; cursor:pointer;">+ Book New Appointment</button>
+                    </div>
+                    <div id="patient-appts-list">
+                        <p style="color: var(--text-sub); text-align: center; padding: 2rem;">No appointments found.</p>
+                    </div>
+                </div>
+
+                <!-- Book Appointment Section (New) -->
+                <div id="book-appt-section" style="display:none; margin-bottom: 2rem;">
+                    <div class="glass-card" style="padding: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3 style="margin: 0;">Find & Book Specialists</h3>
+                            <button onclick="showSection('overview')" class="btn-primary" style="background:#f1f5f9; color:#475569; border:none; padding:12px; margin:0;">✕</button>
+                        </div>
+                        <div id="db-dr-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+                            <!-- Doctors loaded via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report History -->
+                <div class="glass-card" style="margin-bottom: 2rem;" id="report-history-section">
+                    <h3 style="margin-bottom: 2rem;">Recent Reports</h3>
+                    <div id="report-history">
+                        <p style="color: var(--text-sub); text-align: center; padding: 2rem;">No reports yet. <a
+                                href="analyze.html" style="color: var(--primary);">Upload your first report</a></p>
+                    </div>
+                </div>
+
+                <!-- Prescriptions History -->
+                <div class="glass-card" style="margin-bottom: 2rem;" id="prescriptions-section">
+                    <h3 style="margin-bottom: 2rem;">Digital Prescriptions</h3>
+                    <div id="prescription-history">
+                        <p style="color: var(--text-sub); text-align: center; padding: 2rem;">No prescriptions yet.</p>
+                    </div>
+                </div>
+
+                <!-- Medication Reminders -->
+                <div class="glass-card" id="medications-section">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h3>Medication Reminders</h3>
+                        <button class="btn-primary" onclick="addMedication()" style="padding: 0.5rem 1rem; margin: 0;">+
+                            Add Medication</button>
+                    </div>
+                    <div id="medication-list">
+                        <p style="color: var(--text-sub); text-align: center; padding: 2rem;">No medications added yet.
+                        </p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Medication Modal -->
+    <div id="med-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center;">
+        <div class="glass-card" style="max-width: 500px; width: 90%; padding: 2rem; background: white;">
+            <h3 style="margin-bottom: 1.5rem;">Add Medication</h3>
+            <form id="med-form">
+                <div class="form-group">
+                    <label>Medication Name</label>
+                    <input type="text" id="med-name" placeholder="e.g., Aspirin" required>
+                </div>
+                <div class="form-group">
+                    <label>Dosage</label>
+                    <input type="text" id="med-dosage" placeholder="e.g., 100mg" required>
+                </div>
+                <div class="form-group">
+                    <label>Frequency</label>
+                    <select id="med-frequency" required>
+                        <option value="Once daily">Once daily</option>
+                        <option value="Twice daily">Twice daily</option>
+                        <option value="Three times daily">Three times daily</option>
+                        <option value="As needed">As needed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time" id="med-time" required>
+                </div>
+                <div style="margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" id="med-whatsapp" style="width: auto;">
+                    <label for="med-whatsapp" style="margin-bottom: 0; font-size: 0.85rem;">Enable AI WhatsApp Reminders 📱</label>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Add</button>
+                    <button type="button" onclick="closeMedModal()" class="btn-primary"
+                        style="flex: 1; background: white; color: var(--primary); border: 1px solid var(--primary);">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal (Migrated to Dashboard) -->
+    <div id="booking-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:99999; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+        <div class="glass-card" style="background:white; border-radius:24px; padding:2.5rem; max-width:500px; width:90%; max-height:90vh; overflow-y:auto; box-shadow:0 25px 60px rgba(0,0,0,0.3);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h2 style="font-size:1.5rem;">📅 Book Appointment</h2>
+                <span onclick="document.getElementById('booking-modal').style.display='none'" style="cursor:pointer; font-size:1.5rem; color:#94a3b8;">✕</span>
+            </div>
+            <div id="booking-doctor-info" style="background:#f0f9ff; padding:1rem; border-radius:12px; margin-bottom:1.5rem;">
+                <strong id="booking-dr-name"></strong><br>
+                <small id="booking-dr-spec" style="color:var(--primary);"></small>
+            </div>
+            <form id="booking-form">
+                <div class="form-group"><label>Full Name</label><input type="text" id="book-name" required></div>
+                <div class="form-group"><label>Mobile Number</label><input type="tel" id="book-phone" required></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <div class="form-group"><label>Date</label><input type="date" id="book-date" required></div>
+                    <div class="form-group">
+                        <label>Slot</label>
+                        <select id="book-time" required style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:10px;">
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="04:30 PM">04:30 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:1.5rem;">Confirm Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-btn" id="chat-toggle">💬</div>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <div>
+                    <h4 style="font-size: 1rem;">Carelytics Assistant</h4>
+                    <span style="font-size: 0.75rem; opacity: 0.8;">Online & Ready to Help</span>
+                </div>
+                <span style="cursor: pointer;" id="chat-close">✕</span>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="chat-msg bot">Hello! I'm your AI health assistant. How can I help you today?</div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" class="chat-input" placeholder="Ask a health question..." id="chat-input">
+                <button class="btn-primary" style="margin: 0; padding: 0.5rem 1rem;" id="chat-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

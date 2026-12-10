@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Data | Carelytics AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/brand-icon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+    style="display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--bg-gradient);">
+    <script>if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark-mode');</script>
+    <div class="glass-card" style="max-width: 500px; padding: 3rem; text-align: center;">
+        <h1 style="font-size: 2rem; margin-bottom: 1rem;">🗑️ Clear All Data</h1>
+        <p style="color: var(--text-sub); margin-bottom: 2rem;">
+            This will delete all your saved data including accounts, reports, and medications.
+        </p>
+        <button onclick="clearAllData()" class="btn-primary" style="width: 100%; background: #ef4444;">
+            Clear All Data
+        </button>
+        <a href="index.html" style="display: block; margin-top: 1rem; color: var(--primary);">Go Back Home</a>
+
+        <div id="message" style="margin-top: 2rem; padding: 1rem; border-radius: 8px; display: none;"></div>
+    </div>
+
+    <script>
+        function clearAllData() {
+            if (confirm('Are you sure? This will delete ALL data and cannot be undone!')) {
+                localStorage.clear();
+
+                const msg = document.getElementById('message');
+                msg.style.display = 'block';
+                msg.style.background = '#d1fae5';
+                msg.style.color = '#059669';
+                msg.textContent = '✅ All data cleared! Redirecting to home...';
+
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        }
+    </script>
+
+</html>
+

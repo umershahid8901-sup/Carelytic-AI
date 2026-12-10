@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors | Carelytics AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/brand-icon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script>if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark-mode');</script>
+    <div class="health-marquee">
+        <div class="marquee-content">
+            <span>💡 Tip: Drinking 8 glasses of water daily improves metabolite clearance.</span>
+            <span>💡 Tip: High-fiber diets can reduce cholesterol by up to 10%.</span>
+            <span>💡 Tip: Regular 30-minute walks lower the risk of hypertension.</span>
+            <span>💡 Tip: Carelytics AI detects 5 major clinical conditions instantly.</span>
+            <span>💡 Tip: Leafy greens like spinach are rich in magnesium, supporting heart health.</span>
+            <span>💡 Tip: Quality sleep of 7-9 hours is essential for hormonal balance.</span>
+            <span>💡 Tip: Reducing sodium intake can significantly lower blood pressure.</span>
+            <span>💡 Tip: Vitamin D is crucial for bone density and immune function.</span>
+            <span>💡 Tip: Drinking 8 glasses of water daily improves metabolite clearance.</span>
+            <span>💡 Tip: High-fiber diets can reduce cholesterol by up to 10%.</span>
+            <span>💡 Tip: Regular 30-minute walks lower the risk of hypertension.</span>
+            <span>💡 Tip: Carelytics AI detects 5 major clinical conditions instantly.</span>
+        </div>
+    </div>
+    <div class="nav-wrapper">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                Carelytics AI
+            </div>
+                        <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="analyze.html">Analyze</a>
+                <a href="reports.html">Reports</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="contact.html">Contact</a>
+                <a href="dr-login.html" class="btn-primary" style="padding: 0.4rem 1rem; margin: 0 0.5rem; text-decoration: none; background: #e0e7ff; color: var(--primary); border: 1px solid var(--primary);">Doctor Portal</a>
+                <a href="login.html" class="btn-primary" style="padding: 0.4rem 1rem; margin: 0; text-decoration: none;">Login</a>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌓</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container">
+        <header class="hero reveal" style="padding: 4rem 1rem;">
+            <h1>Expert Consultations. <br>One Click Away.</h1>
+            <p class="tagline">Discuss your AI analysis results with qualified medical professionals for a comprehensive
+                health assessment.</p>
+        </header>
+
+        <section class="py-12 reveal">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h3>Recommended Specialists</h3>
+                <div style="display: flex; gap: 1rem;">
+                    <select style="padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        <option>All Specialities</option>
+                        <option>Cardiologist</option>
+                        <option>Diabetologist</option>
+                        <option>Hematologist</option>
+                        <option>Nutritionist</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="dr-grid">
+                <!-- Dr 1 -->
+                <div class="dr-card">
+                    <div class="dr-header">
+                        <div class="dr-img"
+                            style="display: flex; align-items: center; justify-content: center; font-size: 2rem; background: #e0f2fe;">
+                            👨‍⚕️</div>
+                        <div class="dr-info">
+                            <h3>Dr. Sana Tariq</h3>
+                            <span class="dr-spec">Senior Hematologist</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-sub);">Specializes in anemia treatments and blood
+                        disorder management with over 12 years of experience.</p>
+                    <div class="dr-stats">
+                        <span>⭐ 4.9 (240 reviews)</span>
+                        <span>📍 Virtual / NY</span>
+                    </div>
+                    <button class="btn-primary book-btn" data-doctor="Dr. Sana Tariq" data-spec="Senior Hematologist" style="width: 100%; margin-top: 1.5rem;">Book Consultation</button>
+                </div>
+
+                <!-- Dr 2 -->
+                <div class="dr-card">
+                    <div class="dr-header">
+                        <div class="dr-img"
+                            style="display: flex; align-items: center; justify-content: center; font-size: 2rem; background: #fef2f2;">
+                            👩‍⚕️</div>
+                        <div class="dr-info">
+                            <h3>Dr. Kamran Ahmed</h3>
+                            <span class="dr-spec">Endocrinologist</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-sub);">Expert in diabetes management and metabolic
+                        health optimization. Pioneer in AI-assisted diagnosis.</p>
+                    <div class="dr-stats">
+                        <span>⭐ 4.8 (190 reviews)</span>
+                        <span>📍 Virtual / LDN</span>
+                    </div>
+                    <button class="btn-primary book-btn" data-doctor="Dr. Kamran Ahmed" data-spec="Endocrinologist" style="width: 100%; margin-top: 1.5rem;">Book Consultation</button>
+                </div>
+
+                <!-- Dr 3 -->
+                <div class="dr-card">
+                    <div class="dr-header">
+                        <div class="dr-img"
+                            style="display: flex; align-items: center; justify-content: center; font-size: 2rem; background: #f0fdf4;">
+                            👨‍⚕️</div>
+                        <div class="dr-info">
+                            <h3>Dr. Aisha Khan</h3>
+                            <span class="dr-spec">Nutrition Specialist</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-sub);">Helping patients build sustainable diet plans
+                        based on their biochemical profiles and lifestyle.</p>
+                    <div class="dr-stats">
+                        <span>⭐ 5.0 (310 reviews)</span>
+                        <span>📍 Virtual / MAD</span>
+                    </div>
+                    <button class="btn-primary book-btn" data-doctor="Dr. Aisha Khan" data-spec="Nutrition Specialist" style="width: 100%; margin-top: 1.5rem;">Book Consultation</button>
+                </div>
+
+                <!-- Dr 4 -->
+                <div class="dr-card">
+                    <div class="dr-header">
+                        <div class="dr-img"
+                            style="display: flex; align-items: center; justify-content: center; font-size: 2rem; background: #fffbeb;">
+                            👨‍⚕️</div>
+                        <div class="dr-info">
+                            <h3>Dr. Bilal Qureshi</h3>
+                            <span class="dr-spec">Cardiologist</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-sub);">Focused on hypertension management and
+                        preventative heart care for high-risk individuals.</p>
+                    <div class="dr-stats">
+                        <span>⭐ 4.7 (150 reviews)</span>
+                        <span>📍 Virtual / CHI</span>
+                    </div>
+                    <button class="btn-primary book-btn" data-doctor="Dr. Bilal Qureshi" data-spec="Cardiologist" style="width: 100%; margin-top: 1.5rem;">Book Consultation</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctor Portal Link -->
+        <section class="reveal" style="text-align: center; padding: 3rem 1rem;">
+            <div class="glass-card" style="max-width: 500px; margin: 0 auto; padding: 2.5rem;">
+                <h3 style="margin-bottom: 0.5rem;">🩺 Are you a Doctor?</h3>
+                <p style="color: var(--text-sub); margin-bottom: 1.5rem; font-size: 0.95rem;">Login to your portal to see your patient appointments and manage your schedule.</p>
+                <a href="dr-login.html" class="btn-primary" style="text-decoration: none; display: inline-block;">Doctor Login Portal</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:99999; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+        <div style="background:white; border-radius:24px; padding:2.5rem; max-width:500px; width:90%; max-height:90vh; overflow-y:auto; box-shadow:0 25px 60px rgba(0,0,0,0.3); animation: fadeSlideUp 0.3s ease;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h2 style="font-size:1.5rem; font-family:'Outfit',sans-serif;">📅 Book Appointment</h2>
+                <span id="close-booking" style="cursor:pointer; font-size:1.5rem; color:#94a3b8; padding:0.5rem;">✕</span>
+            </div>
+            <div id="booking-doctor-info" style="background:linear-gradient(135deg,rgba(99,102,241,0.08),rgba(16,185,129,0.08)); padding:1rem 1.25rem; border-radius:12px; margin-bottom:1.5rem;">
+                <strong id="booking-dr-name" style="font-size:1.1rem;"></strong>
+                <p id="booking-dr-spec" style="color:var(--primary); font-size:0.85rem; margin-top:0.25rem;"></p>
+            </div>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label>Your Full Name *</label>
+                    <input type="text" id="book-name" placeholder="e.g. Ahmed Ali" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="book-phone" placeholder="e.g. 0300-1234567" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="book-email" placeholder="e.g. ahmed@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Age *</label>
+                    <input type="number" id="book-age" placeholder="e.g. 30" required min="1" max="120">
+                </div>
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <select id="book-gender" required style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:10px; font-size:0.95rem;">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <div class="form-group">
+                        <label>Preferred Date *</label>
+                        <input type="date" id="book-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Time *</label>
+                        <input type="time" id="book-time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Reason / Symptoms *</label>
+                    <textarea id="book-reason" placeholder="Briefly describe your health issue or reason for visit..." required style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:10px; font-size:0.95rem; min-height:80px; resize:vertical; font-family:inherit;"></textarea>
+                </div>
+                <div class="form-group" style="margin-top: 0.5rem; margin-bottom: 1.5rem; background: #f0fdf4; padding: 1rem; border-radius: 8px; border: 1px solid #bbf7d0; display: none;" id="report-share-container">
+                    <label style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer; margin: 0;">
+                        <input type="checkbox" id="book-attach-report" style="width: 1.2rem; height: 1.2rem;">
+                        <span><strong>📎 Share my latest AI Analysis Report</strong> with the doctor.</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:0.5rem;">✅ Confirm Appointment</button>
+            </form>
+            <div id="booking-success" style="display:none; text-align:center; padding:2rem 0;">
+                <div style="font-size:4rem; margin-bottom:1rem;">🎉</div>
+                <h3 style="color:#10b981; margin-bottom:0.5rem;">Appointment Booked!</h3>
+                <p style="color:var(--text-sub); font-size:0.9rem;">Your doctor will be notified. You'll receive a confirmation soon.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Mockup Modal -->
+    <div id="payment-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:100000; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+        <div style="background:white; border-radius:16px; padding:2.5rem; max-width:400px; width:90%; box-shadow:0 15px 35px rgba(0,0,0,0.2);">
+            <div style="text-align:center; margin-bottom:1.5rem;">
+                <div style="font-size:2rem; margin-bottom:0.5rem;">💳</div>
+                <h3 style="font-size:1.3rem;">Secure Checkout</h3>
+                <p style="color:var(--text-sub); font-size:0.9rem;">Consultation Fee: <strong>PKR 2,000</strong></p>
+            </div>
+            <form id="payment-form">
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label>Card Number</label>
+                    <input type="text" id="card-number" placeholder="1234 5678 1234 5678" maxlength="19" style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:8px; font-family:monospace; letter-spacing:1px;">
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                    <div class="form-group">
+                        <label>Expiry</label>
+                        <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:8px;">
+                    </div>
+                    <div class="form-group">
+                        <label>CVC</label>
+                        <input type="text" id="card-cvc" placeholder="123" maxlength="4" style="width:100%; padding:0.75rem; border:1px solid #e2e8f0; border-radius:8px;">
+                    </div>
+                </div>
+                <div id="payment-processing" style="display:none; text-align:center; padding:1rem 0;">
+                    <div style="width:44px; height:44px; border:4px solid #e2e8f0; border-top-color:#6366f1; border-radius:50%; animation:pay-spin 0.8s linear infinite; margin:0 auto 0.75rem;"></div>
+                    <p style="color:#64748b; font-size:0.9rem;">Processing payment...</p>
+                </div>
+                <button type="submit" id="pay-btn" class="btn-primary" style="width:100%; display:flex; justify-content:center; align-items:center; gap:0.5rem;">
+                    🔐 <span>Pay PKR 2,000</span>
+                </button>
+                <div style="text-align:center; margin-top:1rem; font-size:0.8rem; color:#94a3b8;">
+                    🔒 Demo mode — any card number is accepted
+                </div>
+            </form>
+            <div id="payment-success-inner" style="display:none; text-align:center; padding:2rem 0;">
+                <div style="font-size:3.5rem; margin-bottom:0.75rem;">✅</div>
+                <h3 style="color:#10b981; margin-bottom:0.5rem;">Payment Successful!</h3>
+                <p style="color:#64748b; font-size:0.9rem;">Finalizing your appointment...</p>
+            </div>
+            <style>@keyframes pay-spin { to { transform: rotate(360deg); } }</style>
+        </div>
+    </div>
+
+    <footer class="footer-main">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white; margin-bottom: 1.5rem;">Carelytics AI</div>
+                <p style="color: #94a3b8; font-size: 0.9rem;">The leading AI platform for medical report interpretation
+                    and health optimization.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="analyze.html">AI Analyzer</a></li>
+                    <li><a href="doctors.html">Doctor Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1rem;">Get monthly health tips.</p>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="email" placeholder="Email" style="padding: 0.5rem; border-radius: 8px;">
+                    <button class="btn-primary" style="padding: 0.5rem 1rem; margin-top: 0;">Go</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-btn" id="chat-toggle">💬</div>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <div>
+                    <h4 style="font-size: 1rem;">Carelytics Assistant</h4>
+                    <span style="font-size: 0.75rem; opacity: 0.8;">Online &amp; Ready to Help</span>
+                </div>
+                <span style="cursor: pointer;" id="chat-close">✕</span>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="chat-msg bot">Hello! I'm your AI health assistant. How can I help you today?</div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" class="chat-input" placeholder="Ask a health question..." id="chat-input">
+                <button class="btn-primary" style="margin: 0; padding: 0.5rem 1rem;" id="chat-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+    // Booking Modal Logic
+    document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('booking-modal');
+        const closeBtn = document.getElementById('close-booking');
+        const form = document.getElementById('booking-form');
+        const successDiv = document.getElementById('booking-success');
+        const paymentModal = document.getElementById('payment-modal');
+        const paymentForm = document.getElementById('payment-form');
+        const payBtn = document.getElementById('pay-btn');
+        let selectedDoctor = '';
+        let selectedSpec = '';
+        let pendingAppointmentObj = null;
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('book-date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        }
+
+        // Open modal when Book button clicked
+        document.querySelectorAll('.book-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedDoctor = btn.getAttribute('data-doctor');
+                selectedSpec = btn.getAttribute('data-spec');
+                document.getElementById('booking-dr-name').textContent = selectedDoctor;
+                document.getElementById('booking-dr-spec').textContent = selectedSpec;
+                modal.style.display = 'flex';
+                form.style.display = 'block';
+                successDiv.style.display = 'none';
+                form.reset();
+            });
+        });
+
+        // Close modal
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.style.display = 'none';
+        });
+
+        // Detect if report exists to show checkbox
+        const reportShareContainer = document.getElementById('report-share-container');
+        if (localStorage.getItem('latest_report_id') && reportShareContainer) {
+            reportShareContainer.style.display = 'block';
+        }
+
+        // Submit booking (intercepted for payment)
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            pendingAppointmentObj = {
+                doctor_name: selectedDoctor,
+                specialty: selectedSpec,
+                patient_name: document.getElementById('book-name').value,
+                patient_phone: document.getElementById('book-phone').value,
+                patient_email: document.getElementById('book-email').value,
+                patient_age: parseInt(document.getElementById('book-age').value),
+                patient_gender: document.getElementById('book-gender').value,
+                date: document.getElementById('book-date').value,
+                time: document.getElementById('book-time').value,
+                reason: document.getElementById('book-reason').value
+            };
+
+            const attachCheck = document.getElementById('book-attach-report');
+            if (attachCheck && attachCheck.checked && localStorage.getItem('latest_report_id')) {
+                pendingAppointmentObj.report_id = parseInt(localStorage.getItem('latest_report_id'));
+            }
+
+            // Open Payment Modal
+            paymentModal.style.display = 'flex';
+        });
+
+        // Submit Payment Form — accepts ANY card (right or wrong), always succeeds
+        paymentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            // No validation — proceed regardless of card details
+
+            // Show processing state
+            payBtn.style.display = 'none';
+            document.getElementById('payment-processing').style.display = 'block';
+
+            // Step 1: Simulate payment delay (1.5s)
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Show payment success inside payment modal
+            document.getElementById('payment-processing').style.display = 'none';
+            paymentForm.style.display = 'none';
+            document.getElementById('payment-success-inner').style.display = 'block';
+
+            // Step 2: Book appointment via API (with localStorage fallback)
+            let booked = false;
+            try {
+                const response = await fetch('http://127.0.0.1:8080/api/appointments/book', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(pendingAppointmentObj)
+                });
+                if (response.ok) booked = true;
+            } catch (err) {
+                console.warn('Backend unreachable, saving appointment locally:', err);
+            }
+
+            // Fallback: save to localStorage if API failed
+            if (!booked) {
+                const localAppts = JSON.parse(localStorage.getItem('local_appointments') || '[]');
+                localAppts.push({ ...pendingAppointmentObj, id: Date.now(), status: 'Pending' });
+                localStorage.setItem('local_appointments', JSON.stringify(localAppts));
+            }
+
+            // Show SMS notification
+            if (window.showSMSNotification) {
+                window.showSMSNotification('Carelytics AI',
+                    `Hi ${pendingAppointmentObj.patient_name.split(' ')[0]}, your appointment with ${pendingAppointmentObj.doctor_name} is confirmed. Payment of PKR 2,000 received. ✅`);
+            }
+
+            // Step 3: After 1.5s close payment modal and show booking success
+            await new Promise(resolve => setTimeout(resolve, 1200));
+            paymentModal.style.display = 'none';
+            // Reset payment modal for next use
+            paymentForm.style.display = 'block';
+            document.getElementById('payment-success-inner').style.display = 'none';
+            payBtn.style.display = 'flex';
+            paymentForm.reset();
+
+            // Show booking success
+            form.style.display = 'none';
+            successDiv.style.display = 'block';
+            setTimeout(() => { modal.style.display = 'none'; }, 3000);
+        });
+    });
+    </script>
+
+</html>
+
